@@ -1,0 +1,7 @@
+{
+  "name": "com.ytdub.sapi5",
+  "description": "SAPI5 Dublaj eklentisi icin Windows SAPI5 ses koprusu",
+  "path": "sapi5host.exe",
+  "type": "stdio",
+  "allowed_origins": ["chrome-extension://ilnpclfflcbiednbmphbnhedcgigkckl/"]
+}

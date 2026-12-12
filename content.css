@@ -1,0 +1,94 @@
+/* Aç/kapat düğmesi: oynatıcının sol üst köşesinde */
+#ytdub-toggle {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2147483000;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  font: 500 12px/1.3 Roboto, "Segoe UI", Arial, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+#ytdub-toggle:hover,
+#ytdub-toggle:focus-visible {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.88);
+}
+
+#ytdub-toggle i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8a8f98;
+}
+
+#ytdub-toggle[data-on="true"] i {
+  background: #3ddc84;
+}
+
+/* YouTube denetimleri gizlediğinde düğme de gizlensin; fare oynayınca geri gelir. */
+#movie_player.ytp-autohide > #ytdub-toggle:not(:hover) {
+  opacity: 0;
+}
+
+/* YouTube tam ekranda sol üstte video başlığı var; altına in. */
+#movie_player.ytp-fullscreen > #ytdub-toggle {
+  top: 72px;
+  left: 24px;
+}
+
+/* Konumlandırılmamış bir kapsayıcıya eklenirse düğme ona göre hizalansın. */
+.ytdub-host {
+  position: relative;
+}
+
+/* Durum bildirimi: düğmenin hemen altında */
+#ytdub-toast {
+  position: absolute;
+  top: 46px;
+  left: 12px;
+  z-index: 2147483000;
+  max-width: 70%;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font: 500 13px/1.4 Roboto, Arial, sans-serif;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+#ytdub-toast.ytdub-show {
+  opacity: 1;
+}
+
+#movie_player.ytp-fullscreen > #ytdub-toast {
+  top: 106px;
+  left: 24px;
+}
+
+body > #ytdub-toast {
+  position: fixed;
+  top: 68px;
+}
+
+/* YouTube ve Udemy'nin ekrandaki altyazısı */
+html.ytdub-hide-subs .ytp-caption-window-container,
+html.ytdub-hide-subs [class*="captions-display"][class*="captions-container"] {
+  display: none !important;
+}

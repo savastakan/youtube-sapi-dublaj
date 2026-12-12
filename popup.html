@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <title>SAPI5 Dublaj</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>SAPI5 Dublaj <small>YouTube + Udemy</small></h1>
+      <label class="switch" title="Dublajı aç/kapat">
+        <input type="checkbox" id="enabled" />
+        <span></span>
+      </label>
+    </header>
+
+    <p id="status" class="status">Durum alınıyor…</p>
+    <p id="live" class="hint" hidden></p>
+
+    <label class="field">
+      <span>Hedef dil</span>
+      <select id="targetLang"></select>
+    </label>
+
+    <label class="field">
+      <span>Ses</span>
+      <select id="voiceName"></select>
+    </label>
+    <p id="voiceCount" class="hint"></p>
+    <p id="voiceWarn" class="warn" hidden></p>
+    <p id="bridgeHint" class="hint" hidden>
+      Zira gibi klasik SAPI5 seslerini de listelemek için eklenti klasöründeki
+      <b>native\kur.bat</b> dosyasını bir kez çalıştırın.
+    </p>
+
+    <label class="field">
+      <span>Konuşma hızı <output id="rateOut"></output></span>
+      <input type="range" id="rate" min="0.8" max="2" step="0.05" />
+    </label>
+
+    <label class="field">
+      <span>Dublaj geride kalırsa</span>
+      <select id="sync">
+        <option value="video">Videoyu yavaşlat (konuşma hızı sabit)</option>
+        <option value="speech">Konuşmayı hızlandır (video hızı sabit)</option>
+      </select>
+    </label>
+    <p id="syncHint" class="hint"></p>
+
+    <label class="field" id="maxRateField">
+      <span>Konuşmanın çıkabileceği en yüksek hız <output id="maxRateOut"></output></span>
+      <input type="range" id="maxRate" min="1" max="3" step="0.1" />
+    </label>
+
+    <label class="field">
+      <span>Dublaj ses düzeyi <output id="ttsVolumeOut"></output></span>
+      <input type="range" id="ttsVolume" min="0" max="1" step="0.05" />
+    </label>
+
+    <label class="field">
+      <span>Özgün ses düzeyi <output id="duckOut"></output></span>
+      <input type="range" id="duck" min="0" max="1" step="0.05" />
+    </label>
+
+    <label class="check">
+      <input type="checkbox" id="hold" />
+      <span>Dublaj sesi gelene kadar videoyu beklet</span>
+    </label>
+
+    <label class="check">
+      <input type="checkbox" id="hideSubs" />
+      <span>YouTube altyazısını ekranda gizle</span>
+    </label>
+
+    <button id="test" type="button">Sesi dene</button>
+    <p id="testResult" class="hint" hidden></p>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

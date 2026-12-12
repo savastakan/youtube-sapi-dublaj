@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "SAPI5 Dublaj (YouTube + Udemy)",
+  "version": "1.7.0",
+  "description": "YouTube ve Udemy videolarını, altyazıyı çevirip Windows'un SAPI5 sesleriyle seslendirerek dublajlar.",
+  "minimum_chrome_version": "111",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqdq/XqUd+/DYoAeNhUJsrol+WBZ+LYwjyNQTwnAxLqGUQnUK95XlQFySWGzI6NPBCMuM9H8CCDp/GalwmowuuKlY49oLNre3xk9hDMvziNQPDK41JUYFkeI3FgT2yvwDFITFE9MtostlI4kyhTPkd/0FSC1QBUgnaP+ixaaZg6Av9KSxhlN5On4A1ESjpsQ5imW4bvidh6MJM4AmM6Mm3lINArvg50gVV1S4Tf96NnF/TYHqDmO5/SnHgEZ0Xfv0ZJaSL3ny8xefL/jqaCJ5JnEOI3GVr0EFeSoHGyXSskdw+eZzjKvN+YzPvtOWLdmsfQod+HGyJDFWyYKrIqWkiwIDAQAB",
+  "permissions": ["tts", "storage", "nativeMessaging"],
+  "host_permissions": ["https://translate.googleapis.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "SAPI5 Dublaj",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "toggle-dubbing": {
+      "suggested_key": "Alt+Shift+D",
+      "description": "Dublajı aç/kapat"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["*://www.youtube.com/*", "*://*.udemy.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_start"
+    }
+  ]
+}
