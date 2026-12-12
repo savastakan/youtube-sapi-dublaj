@@ -1,63 +1,64 @@
 # SAPI5 Dublaj (YouTube + Udemy)
 
-YouTube ve Udemy videolarının altyazısını hedef dile (varsayılan Türkçe) çevirip
-bilgisayardaki ses motorlarıyla okuyan bir Chrome/Edge eklentisi. Video izlerken
-özgün sesi kısar ve çeviriyi cümle cümle seslendirir.
+A Chrome/Edge extension that translates the subtitles of YouTube and Udemy videos into a target
+language (Turkish by default) and reads them aloud with the speech engines on your computer. While
+you watch, it lowers the original audio and speaks the translation sentence by sentence.
 
-## Özellikler
+## Features
 
-- **Sesler:** Tarayıcının sesleri (Edge'de "Online (Natural)" sesleri dahil) ve isteğe bağlı
-  köprüyle Windows SAPI5 sesleri.
-- **Konuşma hızı:** Seçilen hızda okunur. Çeviri videoya sığmazsa iki seçenek var:
-  - videoyu geçici olarak yavaşlatmak (varsayılan),
-  - konuşmayı belirlenen sınıra kadar hızlandırmak.
-- **Ses gelene kadar bekletme:** Altyazı yüklenirken, çeviri beklenirken ya da ses
-  başlamamışken video bekletilir; böylece sessiz geçen kısım olmaz.
-- **Kaldığı yerden okuma:** Oynat'a basınca, ileri/geri sarınca ya da duraklatıp devam
-  edince, içinde bulunulan cümlenin kalan kısmı hemen okunur.
-- **Okuma süresi tahmini:** Seçili sesin okuma hızı ölçülerek öğrenilir. Ses hız
-  ayarını uygulamıyorsa eklenti bunu fark edip uyarır.
-- **Kısayol:** `Alt+Shift+D` dublajı açar/kapatır.
+- **Voices:** The browser's voices (including the "Online (Natural)" voices in Edge) and, through
+  an optional bridge, Windows SAPI5 voices.
+- **Speech rate:** Text is read at the rate you choose. If the translation does not fit the video,
+  there are two options:
+  - slow the video down temporarily (default),
+  - speed the speech up, to a limit you set.
+- **Holding the video until speech is ready:** The video is held while subtitles load, while a
+  translation is pending or before the voice has started, so no part passes in silence.
+- **Reading from where you are:** When you press play, seek forward or back, or pause and resume,
+  the rest of the current sentence is read straight away.
+- **Reading time estimate:** The reading speed of the selected voice is measured and learned. If a
+  voice ignores the rate setting, the extension notices and warns you.
+- **Shortcut:** `Alt+Shift+D` turns dubbing on and off.
 
-## Kurulum
+## Installation
 
-1. Depoyu indirin (Code → Download ZIP) ve bir klasöre açın.
-2. Tarayıcıda `chrome://extensions` (Edge'de `edge://extensions`) sayfasını açın,
-   **Geliştirici modu**nu açın, **Paketlenmemiş öğe yükle** ile klasörü seçin.
-3. *(İsteğe bağlı, Windows SAPI5 sesleri için)* `native\kur.bat` dosyasını çalıştırın.
-   Köprü (`sapi5host.exe`) kaynak koddan .NET Framework 4 derleyicisiyle derlenir ve
-   yalnızca geçerli kullanıcı için Chrome ve Edge'e tanıtılır; yönetici izni gerekmez.
-   Kaldırmak için: `powershell -ExecutionPolicy Bypass -File native\kur.ps1 -Kaldir`
-4. Eklentiyi yeniden yükleyin; ses listesinde "Windows SAPI5" grubu görünür.
+1. Download the repository (Code → Download ZIP) and extract it to a folder.
+2. Open `chrome://extensions` (`edge://extensions` in Edge) in the browser, turn on
+   **Developer mode** and choose the folder with **Load unpacked**.
+3. *(Optional, for Windows SAPI5 voices)* Run `native\kur.bat`. The bridge (`sapi5host.exe`) is
+   compiled from source with the .NET Framework 4 compiler and registered with Chrome and Edge for
+   the current user only; no administrator rights are needed.
+   To remove it: `powershell -ExecutionPolicy Bypass -File native\kur.ps1 -Kaldir`
+4. Reload the extension; a "Windows SAPI5" group appears in the voice list.
 
-## Kullanım
+## Usage
 
-Eklenti simgesine tıklayarak açılan pencereden:
+In the window that opens when you click the extension icon you can:
 
-- dublajı açıp kapatabilir, hedef dili ve sesi seçebilirsiniz,
-- konuşma hızını, geride kalınca ne yapılacağını, ses düzeyini ve özgün sesin ne kadar
-  kısılacağını ayarlayabilirsiniz,
-- "Sesi dene" ile seçili sesi ve hızı sınayabilirsiniz (deneme süresi gösterilir).
+- turn dubbing on and off and choose the target language and the voice,
+- set the speech rate, what to do when speech falls behind, the volume and how much the original
+  audio is lowered,
+- try the selected voice and rate with "Sesi dene" (the duration of the test is shown).
 
-Pencerede o anki konuşma ve video hızı da görünür.
+The window also shows the current speech and video speed. The extension's interface is in Turkish.
 
-## Sınırlar
+## Limitations
 
-- Yalnızca altyazısı olan videolarda çalışır (YouTube'da otomatik altyazı da olur).
-- Çeviri Google Translate ile yapılır, sonuç makine çevirisidir.
-- Video, oynatıcının hız değiştirmeye izin vermesi durumunda yavaşlatılıp bekletilebilir;
-  izin vermiyorsa eklenti bunu bildirir ve konuşmayı hızlandırmaya geçer.
-- Udemy ya da YouTube sayfa yapısını değiştirirse güncelleme gerekebilir.
-- Udemy derslerinde yalnızca sizin hesabınızla erişebildiğiniz altyazılar kullanılır;
-  kişisel kullanım içindir.
+- It works only on videos that have subtitles (automatic captions on YouTube count).
+- Translation is done with Google Translate, so the result is machine translation.
+- The video can be slowed down and held only if the player allows its speed to be changed; if it
+  does not, the extension says so and switches to speeding up the speech.
+- An update may be needed if Udemy or YouTube change their page structure.
+- On Udemy courses only the subtitles you can access with your own account are used; this is for
+  personal use.
 
-## Dosyalar
+## Files
 
-| Dosya | Görevi |
+| File | Role |
 |---|---|
-| `manifest.json` | Eklenti tanımı (Manifest V3) |
-| `content.js` | Altyazıyı alır, çeviriyi yönetir, sesi ve video hızını eşzamanlar |
-| `inject.js` | YouTube oynatıcısının altyazı isteklerini izler |
-| `background.js` | Sesleri listeler, konuşmayı başlatır, çeviri isteklerini yapar |
-| `popup.html/js/css` | Ayarlar penceresi |
-| `native/` | Windows SAPI5 köprüsü (C# kaynak kodu ve kurulum betiği) |
+| `manifest.json` | Extension definition (Manifest V3) |
+| `content.js` | Fetches subtitles, manages translation, synchronises speech and video speed |
+| `inject.js` | Watches the YouTube player's subtitle requests |
+| `background.js` | Lists voices, starts speech, makes translation requests |
+| `popup.html/js/css` | Settings window |
+| `native/` | Windows SAPI5 bridge (C# source code and install script) |
